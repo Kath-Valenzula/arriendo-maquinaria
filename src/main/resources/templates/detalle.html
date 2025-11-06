@@ -1,0 +1,19 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head><meta charset="UTF-8"><title>Detalle equipo</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header><a th:href="@{/equipos}">Volver</a></header>
+<section th:if="${equipo != null}">
+  <img th:src="${equipo.fotoUrl}" alt="">
+  <h2 th:text="${equipo.nombre}"></h2>
+  <p th:text="${equipo.descripcion}"></p>
+  <p th:text="|Ubicación: ${equipo.ubicacion}|"></p>
+  <p th:text="|Tarifa: $ ${equipo.precioDia} por día|"></p>
+  <div sec:authorize="isAuthenticated()">
+    <h3>Contacto dueño</h3>
+    <p th:text="${equipo.duenoContacto}"></p>
+  </div>
+</section>
+<section th:if="${equipo == null}"><p>No encontrado.</p></section>
+</body>
+</html>

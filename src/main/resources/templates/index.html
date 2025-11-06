@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Arriendo de Maquinaria</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header><h1>Maquinaria disponible</h1><a th:href="@{/equipos}">Buscar</a><a th:href="@{/login}">Login</a></header>
+<main>
+  <div class="grid" th:each="e : ${equipos}">
+    <div class="card">
+      <img th:src="${e.fotoUrl}" alt="">
+      <h3 th:text="${e.nombre}"></h3>
+      <p th:text="|Ubicación: ${e.ubicacion}|"></p>
+      <p th:text="|$ ${e.precioDia} por día|"></p>
+      <a th:href="@{|/equipos/${e.id}|}">Ver detalle</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

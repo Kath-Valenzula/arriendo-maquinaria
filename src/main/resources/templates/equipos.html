@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Buscar equipos</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<header><h1>Buscar equipos</h1><a th:href="@{/}">Home</a></header>
+<form method="get">
+  <input name="nombre" placeholder="Nombre">
+  <input name="categoria" placeholder="Categoría">
+  <input name="ubicacion" placeholder="Ubicación">
+  <input name="precioMax" type="number" placeholder="Precio máx.">
+  <button type="submit">Filtrar</button>
+</form>
+<section class="grid" th:if="${equipos}" th:each="e : ${equipos}">
+  <div class="card">
+    <img th:src="${e.fotoUrl}" alt="">
+    <h3 th:text="${e.nombre}"></h3>
+    <p th:text="|${e.categoria} - ${e.ubicacion}|"></p>
+    <p th:text="|$ ${e.precioDia} por día|"></p>
+    <a th:href="@{|/equipos/${e.id}|}">Detalle</a>
+  </div>
+</section>
+</body>
+</html>
